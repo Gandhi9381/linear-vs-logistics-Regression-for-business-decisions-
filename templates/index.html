@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Linear vs Logistic Regression Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">Model Insight</div>
+        <p class="subhead">Analytics Console</p>
+        <nav class="menu">
+          <a href="#" class="menu-item active">Dashboard</a>
+          <a href="#" class="menu-item">Data Upload</a>
+          <a href="#" class="menu-item">Model Training</a>
+          <a href="#" class="menu-item">Predictions</a>
+          <a href="#" class="menu-item">Visualizations</a>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>Regression Decision Dashboard</h1>
+            <p>Compare forecasting and classification models in one workspace.</p>
+          </div>
+        </header>
+
+        <section class="kpi-grid">
+          <article class="kpi-card">
+            <p>Workflow</p>
+            <h3>Upload</h3>
+            <span>Bring your business CSV or use sample data</span>
+          </article>
+          <article class="kpi-card">
+            <p>Models</p>
+            <h3>Linear + Logistic</h3>
+            <span>Run one model or compare both instantly</span>
+          </article>
+          <article class="kpi-card">
+            <p>Metrics</p>
+            <h3>MAE RMSE Accuracy</h3>
+            <span>Evaluate quality with numeric indicators</span>
+          </article>
+          <article class="kpi-card">
+            <p>Output</p>
+            <h3>Live Prediction</h3>
+            <span>Generate one-row prediction after training</span>
+          </article>
+        </section>
+
+        <section class="card">
+          <h2>Upload Data</h2>
+          <p class="meta">
+            Quick start: use either business sample dataset or pretrained dataset if you do not have your own CSV.
+          </p>
+          <div class="row">
+            <input id="csvFile" type="file" accept=".csv" />
+            <button id="uploadBtn">Upload CSV</button>
+            <button id="localSampleBtn" class="ghost">Load Local Sample CSV</button>
+            <button id="sampleBtn" class="ghost">Use Business Sample API</button>
+            <button id="pretrainedBtn" class="ghost">Use Pretrained Dataset</button>
+          </div>
+          <p class="meta">
+            Local sample file:
+            <a
+              href="{{ url_for('static', filename='data/sample_business.csv') }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              >static/data/sample_business.csv</a
+            >
+          </p>
+          <p id="datasetMeta" class="meta"></p>
+          <div id="tableWrap" class="table-wrap"></div>
+        </section>
+
+        <section class="card">
+          <h2>Model Selection</h2>
+          <div class="row preset-row">
+            <button id="presetLinearBtn" class="ghost">Business Preset: Linear (Sales)</button>
+            <button id="presetLogisticBtn" class="ghost">Business Preset: Logistic (Churn)</button>
+          </div>
+          <p class="meta">These presets auto-select target and features for business decision modeling.</p>
+          <div class="grid-2">
+            <label>
+              Target Column
+              <select id="targetCol"></select>
+            </label>
+            <label>
+              Model
+              <select id="modelType">
+                <option value="linear">Linear Regression</option>
+                <option value="logistic">Logistic Regression</option>
+                <option value="both">Compare Both</option>
+              </select>
+            </label>
+          </div>
+
+          <div>
+            <p>Select Feature Columns</p>
+            <div id="featureCols" class="checkbox-grid"></div>
+          </div>
+
+          <h3>Input Parameters</h3>
+          <p class="meta">Provide one input row to generate a live prediction after training.</p>
+          <div id="inputFields" class="grid-3"></div>
+
+          <button id="trainBtn">Train and Predict</button>
+          <p id="status" class="status"></p>
+        </section>
+
+        <section class="split-grid">
+          <article class="card">
+            <h2>Prediction Output</h2>
+            <div id="predictionOutput" class="output"></div>
+          </article>
+          <article class="card">
+            <h2>Model Comparison Panel</h2>
+            <div id="comparisonOutput" class="output"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <h2>Business KPI Summary</h2>
+          <div id="kpiSummary" class="kpi-summary"></div>
+        </section>
+
+        <section class="card charts">
+          <h2>Visualizations</h2>
+          <div class="chart-grid">
+            <div class="chart-wrap">
+              <h3>Linear: Actual vs Predicted</h3>
+              <canvas id="linearChart"></canvas>
+            </div>
+            <div class="chart-wrap">
+              <h3>Logistic: Probability / Classification Results</h3>
+              <canvas id="logisticChart"></canvas>
+            </div>
+            <div class="chart-wrap wide">
+              <h3>Logistic: Confusion Matrix</h3>
+              <canvas id="confusionChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
